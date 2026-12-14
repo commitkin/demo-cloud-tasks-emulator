@@ -1,0 +1,23 @@
+Separate downstream fix control | local Docker, network disabled
+Producer: commitkin/demo-google-cloudtasks ca7f365790383dac67a10822ea6097041304d5be
+Upstream: googleapis/google-cloud-go cc91d66d3435de4bed07ffec7abc226cdcdbf29c cloudtasks/ at root
+Consumer: commitkin/demo-cloud-tasks-emulator ee5f03e5136e1a5ce104e3b86988b468bf27c027
+Upstream: aertje/cloud-tasks-emulator 48b7461e16b368c897dc315926e640b2acd630c5
+Only control change: internal/server/server.go copied from 732bc3f075101d5f9594daf109856400fe6fa1ce (aertje/cloud-tasks-emulator #150)
+Original server.go SHA-256: a846e7d087f92b96d04a5f436c0253e1cf102d19e4eeb05b8e81c978dfe1bc1e
+Command: go test ./... (Commitkin Go adapter, -mod=readonly -json -count=1)
+Adapter from commitkin/commitkin 2da53e801f04cb32635bdee5d9ed3773a62d70ac
+Image: golang:1.27.5-bookworm linux/amd64 on an ARM host, sha256:98a349c745bacbe5a9d82c4bdf1547eae9ce476a7e40a950b9b3fde86dc958f4
+The selected_version is the go.mod requirement. The module directory below comes from go list after extracting and verifying the proposed ZIP and replacing the module locally.
+The embedded UnimplementedCloudTasksServer supplies default handlers. BatchCreateTasks returns gRPC Unimplemented. This run checks compilation and existing tests, not batch execution.
+
+go version go1.27.5 linux/amd64
+cc04bd81bf10c2155bc3aa09ca8af378c728a41256927ec41e4fadccca3098d6  go.mod
+1f2ad9f101cdacadd40e7b5c57dc129f4a96dfe3af5e9a90afa1642425ea1246  go.sum
+03217d7299524ee5a55ede5b797910dd13b41272e1219531a81f31f75c47e698  internal/server/server.go
+dff6df74fbadd9f981b876b77e8ccb30ed68954600b25ac291e24fb6d5ba95aa  /inputs/change.zip
+COMMITKIN_PACKAGE {"artifact":"dff6df74fbadd9f981b876b77e8ccb30ed68954600b25ac291e24fb6d5ba95aa","dependencies":"2c32bb57da4c263a1ffa11dd3b7c73bb1137538606b9200d68320f2cdc8d4907","installed":"dff6df74fbadd9f981b876b77e8ccb30ed68954600b25ac291e24fb6d5ba95aa","selected_version":"v1.19.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":37,"Failures":null}
+/tmp/commitkin-go-target/apiv2/cloudtaskspb
+f2a51fa8a48a1a7dc6505119f7c6a070e4436170f286e794c338ee2cad05dc66  /tmp/commitkin-go-target/apiv2/cloudtaskspb/cloudtasks_grpc.pb.go

@@ -1,0 +1,29 @@
+Commitkin / downstream compatibility | historical replay
+https://github.com/commitkin/demo-google-cloudtasks/pull/1/checks?check_run_id=151684886311
+App 2043789 | check 151684886311 | comparison 01a274c4-0bd8-7c66-838d-6f17f2c2f3ab
+Producer: commitkin/demo-google-cloudtasks
+Base 8cc006638881c44885efd66d28463d2a2da07043 = googleapis/google-cloud-go d3974fa9e15413351912096ba2d6ebf0da5a89cb cloudtasks/
+Head ca7f365790383dac67a10822ea6097041304d5be = googleapis/google-cloud-go cc91d66d3435de4bed07ffec7abc226cdcdbf29c cloudtasks/
+Proposed merge 701a917a761f4f6f1ac0056118d474a9465a1ec7 (same tree as head, e237b1edb544b5380a8279169d6f96cd6bd34d29)
+Consumer: commitkin/demo-cloud-tasks-emulator ee5f03e5136e1a5ce104e3b86988b468bf27c027
+Upstream: aertje/cloud-tasks-emulator 48b7461e16b368c897dc315926e640b2acd630c5
+Execution 01a274c4-0bdb-7541-a3d4-5bae67f07a53 | Actions run 49298703393 | job 151684916734
+Runner 1.0.2 | golang:1.27.5-bookworm | Linux x86-64 | go test ./... (-mod=readonly -json -count=1)
+The consumer's go.mod selects v1.19.0. A fresh local replacement points at the verified source ZIP for each attempt.
+The same completed go.sum and explicit indirect cloud.google.com/go/longrunning v1.2.0 apply throughout.
+Only the timestamped package and test markers below are verbatim workflow output. Headings and provenance added.
+
+BASE
+2026-12-14T13:36:41.0414363Z COMMITKIN_PACKAGE {"artifact":"c06aca822f7210e3006db320475025f3f69f72f9c6067be2fac9752dc96065d4","dependencies":"2c32bb57da4c263a1ffa11dd3b7c73bb1137538606b9200d68320f2cdc8d4907","installed":"c06aca822f7210e3006db320475025f3f69f72f9c6067be2fac9752dc96065d4","selected_version":"v1.19.0"}
+2026-12-14T13:36:41.0415410Z COMMITKIN_TEST_START
+2026-12-14T13:37:00.2527460Z COMMITKIN_RESULTS {"Passed":37,"Failures":null}
+
+CANDIDATE
+2026-12-14T13:37:06.1613976Z COMMITKIN_PACKAGE {"artifact":"dff6df74fbadd9f981b876b77e8ccb30ed68954600b25ac291e24fb6d5ba95aa","dependencies":"2c32bb57da4c263a1ffa11dd3b7c73bb1137538606b9200d68320f2cdc8d4907","installed":"dff6df74fbadd9f981b876b77e8ccb30ed68954600b25ac291e24fb6d5ba95aa","selected_version":"v1.19.0"}
+2026-12-14T13:37:06.1615113Z COMMITKIN_TEST_START
+2026-12-14T13:37:25.5109277Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/aertje/cloud-tasks-emulator/v2/cmd/emulator · cmd/emulator/main.go:149:45: cannot use emulatorServer (variable of type *server.Server) as cloudtaskspb.CloudTasksServer value in argument to tasks.RegisterCloudTasksServer: *server.Server does not implement cloudtaskspb.CloudTasksServer (missing method BatchCreateTasks)","Downstream build failed · github.com/aertje/cloud-tasks-emulator/v2/emulator · emulator/emulator.go:135:39: cannot use s (variable of type *server.Server) as cloudtaskspb.CloudTasksServer value in argument to taskspb.RegisterCloudTasksServer: *server.Server does not implement cloudtaskspb.CloudTasksServer (missing method BatchCreateTasks)","Downstream build failed · github.com/aertje/cloud-tasks-emulator/v2/internal/server · internal/server/server_test.go:46:41: cannot use emulatorServer (variable of type *server.Server) as cloudtaskspb.CloudTasksServer value in argument to taskspb.RegisterCloudTasksServer: *server.Server does not implement cloudtaskspb.CloudTasksServer (missing method BatchCreateTasks)"]}
+
+RETRY
+2026-12-14T13:37:30.9312636Z COMMITKIN_PACKAGE {"artifact":"dff6df74fbadd9f981b876b77e8ccb30ed68954600b25ac291e24fb6d5ba95aa","dependencies":"2c32bb57da4c263a1ffa11dd3b7c73bb1137538606b9200d68320f2cdc8d4907","installed":"dff6df74fbadd9f981b876b77e8ccb30ed68954600b25ac291e24fb6d5ba95aa","selected_version":"v1.19.0"}
+2026-12-14T13:37:30.9313755Z COMMITKIN_TEST_START
+2026-12-14T13:37:50.0117581Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/aertje/cloud-tasks-emulator/v2/cmd/emulator · cmd/emulator/main.go:149:45: cannot use emulatorServer (variable of type *server.Server) as cloudtaskspb.CloudTasksServer value in argument to tasks.RegisterCloudTasksServer: *server.Server does not implement cloudtaskspb.CloudTasksServer (missing method BatchCreateTasks)","Downstream build failed · github.com/aertje/cloud-tasks-emulator/v2/emulator · emulator/emulator.go:135:39: cannot use s (variable of type *server.Server) as cloudtaskspb.CloudTasksServer value in argument to taskspb.RegisterCloudTasksServer: *server.Server does not implement cloudtaskspb.CloudTasksServer (missing method BatchCreateTasks)","Downstream build failed · github.com/aertje/cloud-tasks-emulator/v2/internal/server · internal/server/server_test.go:46:41: cannot use emulatorServer (variable of type *server.Server) as cloudtaskspb.CloudTasksServer value in argument to taskspb.RegisterCloudTasksServer: *server.Server does not implement cloudtaskspb.CloudTasksServer (missing method BatchCreateTasks)"]}
